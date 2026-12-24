@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开疆：医学怎样一种一种攻下疾病</title>
+<meta name="description" content="225 种病，八百多个年份。拖动年代，看每一种病哪年被认出、哪年找到病因、哪年能治、哪年能愈。">
+<meta property="og:title" content="医学疆域图·开疆"><meta property="og:image" content="https://wanglu2016.github.io/yixue-jiangyu/assets/preview-kaijiang.jpg">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/dark.css"></head>
+<body class="dark"><main class="app two">
+<div id="stage"><canvas id="map" role="img" aria-label="医学开疆图"></canvas><div id="head"><h1></h1><p></p></div><div id="legend"></div><div class="zoom"><button aria-label="放大">+</button><button aria-label="缩小">−</button><button>全图</button></div><div id="tip" hidden></div></div>
+<div id="strip"><div class="side"><button id="play" aria-label="播放"></button><button class="lnk" id="today">到今天</button></div><canvas id="axis" tabindex="0" role="slider" aria-label="年份" aria-valuemin="1500" aria-valuemax="2026"></canvas></div>
+<aside id="panel"><div id="find"><input type="search" placeholder="找一种病或一个人，如 疟疾、巴斯德" aria-label="搜索"><ul hidden></ul></div>
+<div id="tabs" role="tablist"><button role="tab" data-k="now">此时</button><button role="tab" data-k="one">详情</button><button role="tab" data-k="gap">快慢</button><button role="tab" data-k="about">说明</button></div>
+<div id="pages"><section class="page" data-k="now"></section><section class="page" data-k="one"></section><section class="page" data-k="gap"></section><section class="page" data-k="about"></section></div></aside>
+</main>
+<script src="assets/shi.js"></script><script src="assets/site.js"></script><script src="assets/atlas.js"></script><script src="assets/kaijiang.js"></script>
+</body></html>

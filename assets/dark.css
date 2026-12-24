@@ -1,0 +1,7 @@
+.dark #stage{background:#07060d}.dark #head{color:#eef3ff}.dark #head h1{font-size:62px}.dark #head p{color:#a7adc8}.dark #head p span{display:block}.dark #head b{color:#fff}.dark #legend{color:#a7adc8}
+.dark .zoom{background:#12101d;border-color:#3b3654;color:#dfe3f5}.dark .zoom button+button{border-color:#3b3654}
+.dark #strip{background:#0d0b16;border-color:#25213a}.dark #play{background:#e9eefc}.dark #play svg{fill:#0d0b16}.dark .lnk{color:#a7adc8;border-color:#5a5578}
+.dark #tip{background:#eef0fa;color:#1d1730}.dark #tip span{color:#5b5475}
+.app.two{grid-template:minmax(0,1fr) auto/minmax(0,1fr) 392px;grid-template-areas:"stage panel" "strip panel"}
+#legend .cell{width:22px;height:15px;border-radius:7px;position:relative;margin-right:6px;vertical-align:-2px;border:1px solid #57609a}#legend .cell::after{content:"";position:absolute;left:7px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--n,transparent)}
+@media(max-width:1180px){.app.two{grid-template-columns:minmax(0,1fr) 340px}}@media(max-width:860px){.dark #head h1{font-size:42px}.dark #head p span{display:inline-block;margin-right:10px}#legend .cell{width:16px;height:11px}#legend .cell::after{left:4px;top:1.5px;width:6px;height:6px}}

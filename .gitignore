@@ -2,4 +2,3 @@ __pycache__/
 data/raw/
 node_modules/
 .DS_Store
-tools/shot.py

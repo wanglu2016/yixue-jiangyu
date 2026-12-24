@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医学疆域图：从出生到老，什么在夺走人的性命</title>
+<meta name="description" content="把人间的病痛画成一块会动的国土。面积是死亡或健康损失，拖动年龄，从出生走到八十五岁以后；换国家、换年份、换性别，都能看。">
+<meta property="og:title" content="医学疆域图"><meta property="og:description" content="拖动年龄，看疾病的疆域怎样改变。"><meta property="og:image" content="https://wanglu2016.github.io/yixue-jiangyu/assets/preview.jpg">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/site.css"></head>
+<body><main class="app">
+<div id="bar"><label class="f"><select id="place" aria-label="地方"></select></label><label class="f"><select id="year" aria-label="年份"></select></label>
+<div class="f"><div class="seg" id="sex"><button data-v="0">合计</button><button data-v="1">男</button><button data-v="2">女</button></div></div>
+<div class="f"><span>面积</span><div class="seg" id="meas"><button data-v="0">死亡</button><button data-v="1">健康损失</button></div></div>
+<div class="f"><span>颜色</span><div class="seg" id="col"><button data-v="g">诸国</button><button data-v="t">医学进度</button><button data-v="d">2000 年来</button></div></div>
+<label class="chk"><input type="checkbox" id="nuc">细胞核看论文</label></div>
+<div id="stage"><canvas id="map" role="img" aria-label="疾病疆域图"></canvas><div id="head"><h1></h1><p></p></div><div id="legend"></div><div class="zoom"><button aria-label="放大">+</button><button aria-label="缩小">−</button><button>全图</button></div><div id="tip" hidden></div></div>
+<div id="strip"><div class="side"><button id="play" aria-label="从出生播放到老"></button><button class="lnk" id="allage">全部年龄</button></div><canvas id="axis" tabindex="0" role="slider" aria-label="年龄" aria-valuemin="0" aria-valuemax="19"></canvas></div>
+<aside id="panel"><div id="find"><input type="search" placeholder="找一种病或一个国家，如 痴呆、中国" aria-label="搜索"><ul hidden></ul></div>
+<div id="tabs" role="tablist"><button role="tab" data-k="now">此刻</button><button role="tab" data-k="nat">诸国</button><button role="tab" data-k="one">详情</button><button role="tab" data-k="about">说明</button></div>
+<div id="pages"><section class="page" data-k="now"></section><section class="page" data-k="nat"></section><section class="page" data-k="one"></section><section class="page" data-k="about"></section></div></aside>
+</main>
+<script src="assets/lib/gunzip.js"></script><script src="assets/core.js"></script><script src="assets/shi.js"></script><script src="assets/site.js"></script><script src="assets/atlas.js"></script><script src="assets/wen.js"></script><script src="assets/bingyu.js"></script>
+</body></html>
