@@ -1,0 +1,36 @@
+name: 取数
+on:
+  push: { paths: ['tools/fetch/ghe.py', 'tools/fetch/research.py', '.github/workflows/fetch.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: fetch, cancel-in-progress: true }
+jobs:
+  ghe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=tools/fetch python3 tools/fetch/ghe.py ${{ matrix.i }} 12
+      - uses: actions/upload-artifact@v4
+        with: { name: "ghe-${{ matrix.i }}", path: out, retention-days: 5, compression-level: 0 }
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=tools/fetch python3 tools/fetch/research.py
+      - uses: actions/upload-artifact@v4
+        with: { name: research, path: out, retention-days: 5 }
+  save:
+    needs: [ghe, research]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: raw, merge-multiple: true }
+      - run: |
+          ls -la raw | head; du -sh raw
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan raw-data; git reset -q; mkdir -p data/raw; mv raw/* data/raw/; git add -f data/raw; git commit -qm raw; git push -f origin raw-data
