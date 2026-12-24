@@ -1,4 +1,4 @@
-name: 补查
+name: 补查研究数
 on:
   push: { paths: ['.github/workflows/fix.yml'] }
 permissions: { contents: write }
@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/fetch/research.py 390 1330
+      - run: python3 tools/fetch/research.py 390 395
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan raw-fix; git reset -q; git add -f out/research.json; git commit -qm raw; git push -f origin raw-fix

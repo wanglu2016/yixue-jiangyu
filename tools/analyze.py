@@ -24,7 +24,7 @@ dd=D[:,:,y1].sum((0,1,2)); ll=L[:,:,y1].sum((0,1,2)); O['daly']=[[nm[i],ll[i]/ll
 if 'pm' in next(c for c in C if c['c']==30):
     ys=[yr.index(y) for y in(2019,2020,2021,2022,2023)]; l5=L[:,:,ys].sum((0,1,3)).mean(0); R=[]
     for i,c in enumerate(C):
-        if c.get('pm') and l5[i]>5e4: p=sum(x or 0 for x in c['pm'][19:24]); R.append([nm[i],p,l5[i],p/(l5[i]*5/1e6),c['g'],c.get('ct')])
+        if c.get('pm') and l5[i]>1e6: p=sum(x or 0 for x in c['pm'][19:24]); R.append([nm[i],p,l5[i],p/(l5[i]*5/1e6),c['g'],c.get('ct')])
     R.sort(key=lambda r:-r[3]); med=sum(r[1] for r in R)/sum(r[2]*5/1e6 for r in R); O['res']=dict(rows=R,avg=med); print('每百万健康年论文 平均',med); [print('  ',r[0],r[1],round(r[2]),round(r[3])) for r in R]
 w=P1.sum((0,1)); w=w/w.sum(); r=D[:,:,y1].sum(0)/P1.sum(0)[...,None]; asr=(r*w[None,:,None]).sum(1)*1e5; q=[[nm[i],asr[0,i],asr[1,i],asr[0,i]/asr[1,i],C[i]['g'],dd[i]] for i in range(n) if min(asr[:,i])>0 and dd[i]>1e5 and rk[i]]; q.sort(key=lambda x:-x[3]); O['sex']=q; print('男女比',asr.sum(1)); [print('  ',x[0],round(x[3],2)) for x in q]
 def topc(a): v=D[:,:,y1][:,:,a].sum((1,2)); v=np.where(rk,v,0); return v.argmax(1)

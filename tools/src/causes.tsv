@@ -36,8 +36,8 @@
 362	食源性吸虫病	inf	3		"Fascioliasis"[Majr] OR "Clonorchiasis"[Majr] OR "Opisthorchiasis"[Majr] OR "Paragonimiasis"[Majr]
 365	麻风	inf	3	leprosy	"Leprosy"[Majr]
 370	其他传染病	inf	2	typhoid ebola plague guinea fungal sepsis	
-390	下呼吸道感染	resp	3	pneumonia flu rsv	("Pneumonia"[Majr] OR "Influenza, Human"[Majr] OR "Bronchiolitis"[Majr] OR "Respiratory Syncytial Virus Infections"[Majr]) NOT "COVID-19"[Majr]
-395	新冠	resp	2	covid	"COVID-19"[Majr]
+390	下呼吸道感染	resp	3	pneumonia flu rsv	("Pneumonia"[Majr] OR "Influenza, Human"[Majr] OR "Bronchiolitis"[Majr] OR "Respiratory Syncytial Virus Infections"[Majr]) NOT "COVID-19"[Majr] NOT "Coronavirus Infections"[Majr]
+395	新冠	resp	2	covid	"COVID-19"[Majr] OR "Coronavirus Infections"[Majr]
 400	上呼吸道感染	resp	2	strep	"Common Cold"[Majr] OR "Pharyngitis"[Majr] OR "Sinusitis"[Majr] OR "Laryngitis"[Majr]
 410	中耳炎	resp	3	otitis	"Otitis Media"[Majr]
 420	孕产死亡	mat	3	puerperal pph eclampsia obstructed ectopic abortionunsafe	"Pregnancy Complications"[Majr] OR "Maternal Mortality"[Majr] OR "Obstetric Labor Complications"[Majr]
