@@ -14,8 +14,8 @@
 170	脑膜炎	inf	3	meningitis	"Meningitis"[Majr]
 180	脑炎	inf	2	encephalitis	"Encephalitis"[Majr]
 186	急性甲肝	inf	3	hepA	"Hepatitis A"[Majr]
-190	急性乙肝	inf	3	hepB	"Hepatitis B"[Majr]
-200	急性丙肝	inf	3	hepC	"Hepatitis C"[Majr]
+190	急性乙肝	inf	3	hepB	
+200	急性丙肝	inf	3	hepC	
 205	急性戊肝	inf	2		"Hepatitis E"[Majr]
 220	疟疾	inf	3	malaria	"Malaria"[Majr]
 230	昏睡病	inf	3	sleeping	"Trypanosomiasis, African"[Majr]
@@ -36,7 +36,7 @@
 362	食源性吸虫病	inf	3		"Fascioliasis"[Majr] OR "Clonorchiasis"[Majr] OR "Opisthorchiasis"[Majr] OR "Paragonimiasis"[Majr]
 365	麻风	inf	3	leprosy	"Leprosy"[Majr]
 370	其他传染病	inf	2	typhoid ebola plague guinea fungal sepsis	
-390	下呼吸道感染	resp	3	pneumonia flu rsv	"Pneumonia"[Majr] OR "Influenza, Human"[Majr] OR "Bronchiolitis"[Majr] OR "Respiratory Syncytial Virus Infections"[Majr]
+390	下呼吸道感染	resp	3	pneumonia flu rsv	("Pneumonia"[Majr] OR "Influenza, Human"[Majr] OR "Bronchiolitis"[Majr] OR "Respiratory Syncytial Virus Infections"[Majr]) NOT "COVID-19"[Majr]
 395	新冠	resp	2	covid	"COVID-19"[Majr]
 400	上呼吸道感染	resp	2	strep	"Common Cold"[Majr] OR "Pharyngitis"[Majr] OR "Sinusitis"[Majr] OR "Laryngitis"[Majr]
 410	中耳炎	resp	3	otitis	"Otitis Media"[Majr]
@@ -143,7 +143,7 @@
 1246	胆囊与胆道病	dig	3	gallstone	"Gallbladder Diseases"[Majr] OR "Cholelithiasis"[Majr] OR "Cholangitis"[Majr]
 1248	胰腺炎	dig	2	pancreatitis	"Pancreatitis"[Majr]
 1250	其他消化系统病	dig	2	hernia coeliac cdiff	
-1271	急性肾小球肾炎	uro	2		"Glomerulonephritis"[Majr]
+1271	急性肾小球肾炎	uro	2		
 1272	糖尿病肾病	uro	2	esrd	"Diabetic Nephropathies"[Majr]
 1273	其他慢性肾病	uro	2	esrd	"Renal Insufficiency, Chronic"[Majr]
 1280	前列腺增生	uro	3	bph	"Prostatic Hyperplasia"[Majr]
@@ -151,7 +151,7 @@
 1300	其他泌尿系病	uro	3	uti	"Urinary Tract Infections"[Majr]
 1310	不孕不育	uro	3	infert	"Infertility"[Majr]
 1320	妇科疾病	uro	2	endomet pcos fistula	"Endometriosis"[Majr] OR "Leiomyoma"[Majr] OR "Polycystic Ovary Syndrome"[Majr] OR "Uterine Prolapse"[Majr] OR "Menstruation Disturbances"[Majr]
-1330	皮肤病	ski	2	psoriasis eczema scabies acne	"Skin Diseases"[Majr] NOT "Skin Neoplasms"[Majr]
+1330	皮肤病	ski	2	psoriasis eczema scabies acne	"Skin Diseases"[Majr] NOT "Skin Neoplasms"[Majr] NOT "Breast Diseases"[Majr]
 1350	类风湿关节炎	msk	2	ra	"Arthritis, Rheumatoid"[Majr]
 1360	骨关节炎	msk	2	oa	"Osteoarthritis"[Majr]
 1370	痛风	msk	3	gout	"Gout"[Majr]
@@ -179,4 +179,3 @@
 1610	自杀	vio	1	suicide	"Suicide"[Majr] OR "Self-Injurious Behavior"[Majr]
 1620	他杀与暴力	vio	0		"Homicide"[Majr] OR "Violence"[Majr]
 1630	战争与冲突	vio	0		"Armed Conflicts"[Majr] OR "War-Related Injuries"[Majr]
-1700	新冠大流行的其他后果	resp	1		

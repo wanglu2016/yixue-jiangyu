@@ -7,7 +7,7 @@ import numpy as np, pandas as pd
 RAW=os.path.abspath(sys.argv[1]); os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 AG=['D0T27','M1T11','Y1T4']+[f'Y{a}T{a+4}' for a in range(5,85,5)]+['Y_GE85']
 YR=[2000,2005,2010,2015,2019,2020,2021,2022,2023]
-DROP={661,662,663,664,1141,1142,1231,1232,1233,1234}
+DROP={261,262,831,832,1331,1332,1333,1334,1335,1336,1337,1339,661,662,663,664,1141,1142,1231,1232,1233,1234}
 rows=[l.rstrip('\n').split('\t') for l in open('tools/src/causes.tsv',encoding='utf8')]
 CA=[r for r in rows if int(r[0]) not in DROP]; code=[int(r[0]) for r in CA]; ci={c:i for i,c in enumerate(code)}
 STEP=.006; LO=.005

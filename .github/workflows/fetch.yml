@@ -1,6 +1,5 @@
 name: 取数
 on:
-  push: { paths: ['tools/fetch/ghe.py', 'tools/fetch/research.py', '.github/workflows/fetch.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: fetch, cancel-in-progress: true }
